@@ -8,3 +8,18 @@ html.dark a{color:var(--vp-c-brand-1)}
 html.dark .VPFeature,html.dark .VPCard,html.dark .VPDoc .custom-block,html.dark .VPDoc table{background-color:var(--vp-c-bg-alt);border-color:var(--vp-c-divider)}
 /* Match the homepage nav's 1600px centered frame and 32px inner gutter. */
 .VPNavBar .container{width:100%;max-width:1600px!important;margin-inline:auto;padding:0 32px!important;box-sizing:border-box}
+
+/* Documentation sidebar: clear hierarchy, numbered sections and consistent navigation blocks. */
+.VPSidebar .nav{padding:22px 18px 28px;gap:0}
+.VPSidebar .group{margin:0 0 22px;padding:0}
+.VPSidebar .group-label{display:flex;align-items:center;gap:10px;margin:0 0 9px;padding:0 10px;color:var(--vp-c-text-3);font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.VPSidebar .group-index{display:inline-grid;place-items:center;min-width:21px;height:19px;border:1px solid var(--vp-c-divider);border-radius:5px;color:var(--vp-c-text-2);font-size:9px;letter-spacing:0}
+.VPSidebar .group-items{display:grid;gap:4px}
+.VPSidebar .group .link{display:flex;align-items:center;gap:11px;min-height:39px;padding:7px 10px;border:1px solid transparent;border-radius:8px;color:var(--vp-c-text-2);font-size:12.5px;font-weight:550;line-height:1.35;text-decoration:none;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.VPSidebar .group .link:hover{background:var(--vp-c-bg-alt);border-color:var(--vp-c-divider);color:var(--vp-c-text-1)}
+.VPSidebar .group .link.active{background:var(--vp-c-bg-alt);border-color:var(--vp-c-divider);color:var(--vp-c-text-1);box-shadow:inset 2px 0 0 var(--vp-c-brand-1)}
+.VPSidebar .side-icon{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border:1px solid var(--vp-c-divider);border-radius:6px;color:var(--vp-c-text-3);font-size:9px;font-weight:700;letter-spacing:-.02em}
+.VPSidebar .link.active .side-icon{border-color:color-mix(in srgb,var(--vp-c-brand-1) 38%,var(--vp-c-divider));color:var(--vp-c-brand-1)}
+.VPSidebar .sidebar-note{display:grid;gap:5px;margin:4px 2px 0;padding:13px 14px;border:1px solid var(--vp-c-divider);border-radius:9px;background:var(--vp-c-bg-alt);color:var(--vp-c-text-3);font-size:10.5px;line-height:1.5}
+.VPSidebar .sidebar-note strong{color:var(--vp-c-text-1);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:768px){.VPSidebar .nav{padding:18px 16px 24px}.VPSidebar .group{margin-bottom:18px}.VPSidebar .group .link{min-height:42px;font-size:13px}}
