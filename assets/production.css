@@ -84,3 +84,11 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Documentation pages inherit the same palette and restrained motion. */
 .VPDoc .content-container{max-width:var(--vp-content-width)}.VPDoc h1,.VPDoc h2,.VPDoc h3{letter-spacing:-.04em}.VPDoc a{font-weight:550}.VPDoc pre,.VPDoc table,.VPDoc blockquote,.VPDoc .custom-block{border-radius:10px}.VPDoc pre{border:1px solid var(--vp-c-divider)}.VPDocSidebar{background:var(--vp-c-bg)}.VPDoc .VPDocFooter{border-color:var(--vp-c-divider)}
+
+/* Keep documentation on the exact shared CFP theme tokens used by the homepage. */
+html.dark{color-scheme:dark;--vp-c-bg:#23272d;--vp-c-bg-alt:#292e35;--vp-c-bg-elv:#30363f;--vp-c-bg-soft:#30363f;--vp-c-text-1:#d5dbe3;--vp-c-text-2:#aeb7c3;--vp-c-text-3:#98a0ac;--vp-c-divider:#3b424c;--vp-c-divider-light:#454d58;--vp-c-brand-1:#829db5;--vp-c-brand-2:#a9bfd2;--vp-c-brand-3:#c5d7e7;--vp-c-green:#829db5;--vp-c-yellow:#dfbd78;--vp-c-red:#f18e8e;--vp-shadow:0 14px 35px rgba(0,0,0,.22)}
+html.light{color-scheme:light;--vp-c-bg:#fdfdfd;--vp-c-bg-alt:#f5f8fc;--vp-c-bg-elv:#fff;--vp-c-bg-soft:#f0f3f8;--vp-c-text-1:#333;--vp-c-text-2:#555f6d;--vp-c-text-3:#778292;--vp-c-divider:#dfe6ef;--vp-c-divider-light:#e8edf4;--vp-c-brand-1:#6f8eaa;--vp-c-brand-2:#587b9b;--vp-c-brand-3:#405f7c;--vp-c-green:#456b87;--vp-c-yellow:#8a6426;--vp-c-red:#ad3e47;--vp-shadow:0 14px 35px rgba(35,40,60,.08)}
+html.oled{color-scheme:dark;--vp-c-bg:#000;--vp-c-bg-alt:#000;--vp-c-bg-elv:#000;--vp-c-bg-soft:#050505;--vp-c-text-1:#fff;--vp-c-text-2:#d0d0d0;--vp-c-text-3:#a3a3a3;--vp-c-divider:#242424;--vp-c-divider-light:#171717;--vp-c-brand-1:#fff;--vp-c-brand-2:#e0e0e0;--vp-c-brand-3:#bdbdbd;--vp-c-green:#b5c6d5;--vp-c-yellow:#f0d58a;--vp-c-red:#ff9a9a;--vp-shadow:0 16px 40px rgba(0,0,0,.9)}
+/* Match the homepage navigation width and remove the docs-only background grid. */
+.VPNavBar .container{max-width:1600px;padding-inline:32px}
+body:before{background-image:none}
