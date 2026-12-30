@@ -254,7 +254,11 @@
   const skinUrl = "/carpetfakeplayer/assets/zynayush-skin.png?v=11";
   const initialized = new WeakMap();
   const createViewer = (canvas) => {
-    if (!window.skinview3d || initialized.has(canvas)) return;
+    if (initialized.has(canvas)) return;
+    if (!window.skinview3d) {
+      canvas.closest(".cfp-skin-render,.bot-preview")?.classList.add("skin-render-fallback");
+      return;
+    }
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 20 || rect.height < 20) return; // wait until the mobile menu is visible
     try {
