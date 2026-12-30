@@ -2,6 +2,18 @@
   const root=document.documentElement;
   const BASE="/carpetfakeplayer/";
   const sitePath=path=>BASE+String(path||"").replace(/^\/+/, "");
+  // Repair legacy relative links in navigation fragments on nested routes.
+  const normalizeNavigationLinks=()=>{
+    document.querySelectorAll("a[href]").forEach(a=>{
+      const raw=a.getAttribute("href");
+      if(!raw)return;
+      const cleaned=raw.replace(/^\.\//,"");
+      if(/^(?:docs|changelog)(?:\/|$)/.test(cleaned)){
+        a.setAttribute("href",sitePath(cleaned));
+      }
+    });
+  };
+  normalizeNavigationLinks();
   const read=(k,d)=>{try{return localStorage.getItem(k)||d}catch(_){return d}};
   const write=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
   const themeOrder=["dark","light","oled"];
