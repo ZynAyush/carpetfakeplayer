@@ -1,6 +1,7 @@
 (() => {
   const root=document.documentElement;
   const BASE="/carpetfakeplayer/";
+  const sitePath=path=>BASE+String(path||"").replace(/^\\/+/, "");
   const read=(k,d)=>{try{return localStorage.getItem(k)||d}catch(_){return d}};
   const write=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
   const themeOrder=["dark","light","oled"];
@@ -81,10 +82,10 @@
     setTheme(themeOrder[(current+1)%themeOrder.length]);
   }));
 
-  const mobileNav=document.querySelector("[data-mobile-nav]");
+  const mobileNav=document.querySelector("[data-mobile-nav], [data-mobile-menu]");
   // Keep the Minecraft skin showcase on the page itself, not inside the mobile sidebar.
   mobileNav?.querySelector(".cfp-skin-panel")?.remove();
-  const hamburger=document.querySelector("[data-mobile-nav-toggle]");
+  const hamburger=document.querySelector("[data-mobile-nav-toggle], [data-sidebar-open]");
   const closeMobileNav=()=>{
     mobileNav?.classList.remove("open");
     hamburger?.setAttribute("aria-expanded","false");
@@ -119,27 +120,27 @@
   sidebar?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{if(innerWidth<=959)closeSidebar()}));
   window.addEventListener("resize",()=>{if(innerWidth>959)closeSidebar()});
 
-  const searchDialog=document.querySelector("#VPDocSearch");
-  const searchInput=document.querySelector("#VPDocSearchInput");
-  const searchResults=document.querySelector("#VPDocSearchResults");
+  const searchDialog=document.querySelector("#VPDocSearch, #search-dialog");
+  const searchInput=document.querySelector("#VPDocSearchInput, #search-input");
+  const searchResults=document.querySelector("#VPDocSearchResults, #search-results");
   const searchOpen=()=>{if(!searchDialog)return;closeMobileNav();closeFlyouts();if(!searchDialog.open)searchDialog.showModal();setTimeout(()=>searchInput?.focus(),25)};
   const closeSearch=()=>{if(searchDialog?.open)searchDialog.close()};
   document.querySelectorAll("[data-search-open]").forEach(b=>b.addEventListener("click",searchOpen));
   document.querySelectorAll("[data-search-close]").forEach(b=>b.addEventListener("click",closeSearch));
   document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();searchOpen()}});
   const searchIndex=[
-    ["Documentation overview","Start here","docs/"],
-    ["Installation","Getting started","docs/getting-started/"],
-    ["First steps","Getting started","docs/getting-started/#first-steps"],
-    ["Commands","Reference","docs/commands/"],
-    ["Permissions","Reference","docs/permissions/"],
-    ["Configuration","Reference","docs/configuration/"],
-    ["Compatibility","Reference","docs/compatibility/"],
-    ["Build from source","More","docs/building/"],
-    ["Troubleshooting","More","docs/troubleshooting/"],
-    ["Release verification","More","docs/troubleshooting/#release-verification"],
-    ["Release history","Releases","changelog/"],
-    ["Download latest build","Downloads","https://modrinth.com/plugin/carpetfakeplayerss"]
+    ["Documentation overview","Start here",sitePath("docs/")],
+    ["Installation","Getting started",sitePath("docs/getting-started/")],
+    ["First steps","Getting started",sitePath("docs/getting-started/#first-steps")],
+    ["Commands","Reference",sitePath("docs/commands/")],
+    ["Permissions","Reference",sitePath("docs/permissions/")],
+    ["Configuration","Reference",sitePath("docs/configuration/")],
+    ["Compatibility","Reference",sitePath("docs/compatibility/")],
+    ["Build from source","More",sitePath("docs/building/")],
+    ["Troubleshooting","More",sitePath("docs/troubleshooting/")],
+    ["Release verification","More",sitePath("docs/troubleshooting/#release-verification")],
+    ["Release history","Releases",sitePath("changelog/")],
+    ["Download latest build","Downloads","https://modrinth.com/plugin/carpetfakeplayer"]
   ];
   let activeResult=-1;
   const renderResults=q=>{
@@ -148,7 +149,7 @@
     const matches=searchIndex.filter(row=>words.every(w=>(row[0]+" "+row[1]).toLowerCase().includes(w)));
     searchResults.innerHTML="";
     activeResult=-1;
-    if(!matches.length){const empty=document.createElement("div");empty.className="DocSearch-Empty";empty.textContent="No matching pages. Try another search.";searchResults.append(empty);return}
+    if(!matches.length){const empty=document.createElement("div");empty.className="DocSearch-Empty";empty.textContent="No results found. Try a different term or browse the documentation.";searchResults.append(empty);return}
     matches.forEach((row,i)=>{
       const a=document.createElement("a");a.href=row[2];a.className="DocSearch-Result";a.setAttribute("data-result-index",String(i));
       const label=document.createElement("span");label.textContent=row[0];
