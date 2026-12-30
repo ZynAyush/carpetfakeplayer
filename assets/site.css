@@ -930,3 +930,14 @@ html[data-theme="light"] .VPSpotlightToggle[aria-pressed="true"],html[data-theme
   .VPNavBarAppearance .VPSpotlightToggle .control-icon{width:17px;height:17px;}
   .VPNavBarAppearance .VPSwitchAppearance{flex:0 0 44px!important;width:44px!important;}
 }
+
+
+/* Skin viewer fallback shared by the homepage, wiki and 404 page. */
+.cfp-skin-render.skin-render-fallback,
+.bot-preview.skin-render-fallback{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:12px!important;}
+.cfp-skin-render.skin-render-fallback .cfp-skin-viewer,
+.bot-preview.skin-render-fallback .cfp-skin-viewer{display:none!important;}
+.cfp-skin-render.skin-render-fallback::after,
+.bot-preview.skin-render-fallback::after{content:"";display:block;width:76px;height:76px;flex:0 0 76px;background:url("/carpetfakeplayer/assets/zynayush-head.png") center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 8px 18px rgba(0,0,0,.24));}
+.cfp-skin-render.skin-render-fallback::before,
+.bot-preview.skin-render-fallback::before{content:"3D preview unavailable";order:2;color:var(--vp-c-text-2);font-size:11px;font-weight:600;letter-spacing:.04em;text-align:center;}
