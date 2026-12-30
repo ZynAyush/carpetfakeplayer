@@ -1,7 +1,7 @@
 (() => {
   const root=document.documentElement;
   const BASE="/carpetfakeplayer/";
-  const sitePath=path=>BASE+String(path||"").replace(/^\\/+/, "");
+  const sitePath=path=>BASE+String(path||"").replace(/^\/+/, "");
   const read=(k,d)=>{try{return localStorage.getItem(k)||d}catch(_){return d}};
   const write=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
   const themeOrder=["dark","light","oled"];
