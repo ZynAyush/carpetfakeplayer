@@ -152,7 +152,7 @@
     ["Troubleshooting","More",sitePath("docs/troubleshooting/")],
     ["Release verification","More",sitePath("docs/troubleshooting/#release-verification")],
     ["Release history","Releases",sitePath("changelog/")],
-    ["Download latest build","Downloads","https://modrinth.com/plugin/carpetfakeplayers"]
+    ["Download latest build","Downloads","https://modrinth.com/plugin/carpetfakeplayer"]
   ];
   let activeResult=-1;
   const renderResults=q=>{
