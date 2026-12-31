@@ -10,9 +10,25 @@
     options.snowDensity = "medium";
     options.ornamentLength = "medium";
     window.XmasTheme.init(options);
-    // Snow catches only on card/button boxes, never inline text links.
-    document.querySelectorAll(".VPButton, .VPFeature, .VPCard, .VPDoc .custom-block, .VPDoc table, .VPDocSection, .VPDocNav, .VPDocFooter, .doc-guide-grid > a, .doc-banner, .release-row, .sidebar-note").forEach((el) => el.classList.add("xmas-snow-btn"));
-    document.querySelectorAll(".VPNavBar, .VPContent, .VPDoc, .VPDocSection, .VPDocNav, .VPDocFooter, .doc-guide-grid > a, .doc-banner, .release-row, .sidebar-note").forEach((el) => el.classList.add("xmas-solid"));
+
+    // Snow may accumulate on actual UI/content boxes, never on broad text containers.
+    const snowBoxes = [
+      ".VPButton",
+      ".VPFeature",
+      ".VPCard",
+      ".VPDoc .custom-block",
+      ".VPDoc table",
+      ".VPDoc .vp-doc blockquote",
+      '.VPDoc .vp-doc div[class*="language-"]',
+      ".doc-guide-grid > a",
+      ".doc-banner",
+      ".release-row",
+      ".sidebar-note"
+    ].join(", ");
+    document.querySelectorAll(snowBoxes).forEach((el) => {
+      el.classList.add("xmas-snow-btn", "xmas-solid");
+    });
+
     const setSnow = (value) => {
       enabled = value;
       try { localStorage.setItem("cfp-snow-mode", enabled ? "on" : "off"); } catch (_) {}
