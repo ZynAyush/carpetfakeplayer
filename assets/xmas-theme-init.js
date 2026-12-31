@@ -6,7 +6,7 @@
     let enabled = false;
     try { enabled = localStorage.getItem("cfp-snow-mode") === "on"; } catch (_) {}
 
-    // The wiki uses box-only snowfall: no full-viewport flakes or bottom page-wide pile.
+    // No viewport-wide flakes or page-wide snow pile: only boxed components receive caps.
     const options = Object.fromEntries(features.map((key) => [key, enabled]));
     options.snowDots = false;
     options.snowFlakes = false;
@@ -19,24 +19,15 @@
     options.ornamentLength = "medium";
     window.XmasTheme.init(options);
 
-    // Snow catches on component boxes only. Never mark article text, headings,
-    // separators, navigation, the article column, or footer as a landing surface.
     const snowBoxes = [
-      ".VPButton",
-      ".VPFeature",
-      ".VPCard",
-      ".VPDoc .custom-block",
-      ".VPDoc table",
+      ".VPButton", ".VPFeature", ".VPCard",
+      ".VPDoc .custom-block", ".VPDoc table",
       ".VPDoc .vp-doc blockquote",
       '.VPDoc .vp-doc div[class*="language-"]',
-      ".doc-guide-grid > a",
-      ".doc-banner",
-      ".release-row",
-      ".sidebar-note"
+      ".doc-guide-grid > a", ".doc-banner",
+      ".release-row", ".sidebar-note"
     ].join(", ");
-    document.querySelectorAll(snowBoxes).forEach((el) => {
-      el.classList.add("xmas-snow-btn", "xmas-solid");
-    });
+    document.querySelectorAll(snowBoxes).forEach((el) => el.classList.add("xmas-snow-btn", "xmas-solid"));
 
     const setSnow = (value) => {
       enabled = value;
@@ -54,7 +45,6 @@
     setSnow(enabled);
     document.querySelectorAll("[data-snow-toggle]").forEach((button) => button.addEventListener("click", () => {
       const next = button.getAttribute("aria-pressed") !== "true";
-      // Do not toggle global snowfall back on; only box snow and decorations are allowed.
       ["buttonSnow", "garland", "icicles"].forEach((key) => {
         if (window.XmasTheme.isEnabled(key) !== next) window.XmasTheme.toggle(key);
       });
