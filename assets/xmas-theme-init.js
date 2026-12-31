@@ -8,8 +8,8 @@
 
     // No viewport-wide flakes or page-wide snow pile: only boxed components receive caps.
     const options = Object.fromEntries(features.map((key) => [key, enabled]));
-    options.snowDots = false;
-    options.snowFlakes = false;
+    options.snowDots = enabled;
+    options.snowFlakes = enabled;
     options.snowPile = false;
     options.buttonSnow = enabled;
     options.ornaments = false;
@@ -45,7 +45,7 @@
     setSnow(enabled);
     document.querySelectorAll("[data-snow-toggle]").forEach((button) => button.addEventListener("click", () => {
       const next = button.getAttribute("aria-pressed") !== "true";
-      ["buttonSnow", "garland", "icicles"].forEach((key) => {
+      ["snowDots", "snowFlakes", "buttonSnow", "garland", "icicles"].forEach((key) => {
         if (window.XmasTheme.isEnabled(key) !== next) window.XmasTheme.toggle(key);
       });
       setSnow(next);
