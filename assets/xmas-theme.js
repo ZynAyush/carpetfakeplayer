@@ -152,13 +152,24 @@
     now = now || performance.now();
     var dt = Math.min((now - (lastTick || now)) / 1000, 0.05);
     lastTick = now;
-    // slow wind gusts that push every flake the same way, light flakes more
     var gust = getWind(now);
     var sprite = getSoftSprite();
     refreshLight(now);
     var surf = getSurfaces(now);
     var w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
+
+    // Falling flakes travel normally, but are only painted inside approved boxes.
+    // This keeps prose, headings, separators and empty page space unobstructed.
+    var boxes = [];
+    for (var bi = 0; bi < surf.length; bi++) {
+      var box = surf[bi];
+      if (!box.item && !box.pile) {
+        var br = box.btn.getBoundingClientRect();
+        if (br.width > 0 && br.height > 0) boxes.push(br);
+      }
+    }
+
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.phase += f.swayFreq * dt;
@@ -166,7 +177,7 @@
       f.y += f.fall * dt;
       f.x += (gust * (1.3 - f.z * 0.6) + Math.cos(f.phase) * f.swayAmp) * dt;
       f.angle += f.spin * dt;
-      // near flakes that land on a button's snow stick to it and build the drift
+
       if (f.z > 0.25) {
         for (var si = 0; si < surf.length; si++) {
           var sf = surf[si];
@@ -180,7 +191,6 @@
           }
         }
       }
-      // near flakes that reach the pile at the bottom of the page add to it
       if (pile && f.z > 0.25) {
         var ty = h - pileH(f.x);
         if (py < ty && f.y >= ty) {
@@ -195,6 +205,17 @@
       }
       if (f.x > w + 20) f.x = -20;
       else if (f.x < -20) f.x = w + 20;
+
+      var insideBox = false;
+      for (var bj = 0; bj < boxes.length; bj++) {
+        var rect = boxes[bj];
+        if (f.x >= rect.left && f.x <= rect.right && f.y >= rect.top && f.y <= rect.bottom) {
+          insideBox = true;
+          break;
+        }
+      }
+      if (!insideBox) continue;
+
       ctx.globalAlpha = f.opacity;
       if (f.glyph) {
         ctx.save();
@@ -230,7 +251,7 @@
     rafId = requestAnimationFrame(tick);
   }
 
-  function stopSnowfall() {
+    function stopSnowfall() {
     if (rafId) cancelAnimationFrame(rafId);
     rafId = null;
     if (canvas) {
