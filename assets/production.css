@@ -87,3 +87,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0!imp
 .error-links a span{color:var(--vp-c-text-3);font:10px var(--vp-mono)}
 .error-bottom{padding-top:17px;border-top:1px solid var(--vp-c-divider);font-size:9px}
 @media(max-width:600px){.error-page{min-height:calc(100svh - 120px);padding:30px 14px 45px}.error-shell{min-height:480px;padding:19px 18px;border-radius:12px}.error-content{margin:48px auto}.error-bottom{align-items:flex-start;flex-direction:column;gap:7px}.error-links{gap:12px 18px}}
+
+
+/* Force-hide native scrollbar chrome in Chromium, Firefox and legacy Edge.
+   This does not disable scrolling or change overflow behaviour. */
+html,body,*{scrollbar-width:none!important; -ms-overflow-style:none!important}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-thumb{display:none!important;width:0!important;height:0!important;background:transparent!important}
