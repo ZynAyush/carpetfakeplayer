@@ -61,3 +61,8 @@ html.dark .VPFeature,html.dark .VPCard,html.dark .VPDoc .custom-block,html.dark 
 .VPSidebar .group-label{gap:10px;margin-bottom:8px}
 .VPSidebar .group-index{min-width:20px;height:18px;border:0;border-radius:4px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-3);font-size:9px}
 .VPSidebar .group-items{gap:2px}
+
+
+/* Hide scrollbar chrome site-wide while preserving native scrolling. */
+html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
