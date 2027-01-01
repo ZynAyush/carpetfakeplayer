@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191d">
+<title>Sidebar preview — Carpet Fake Players</title>
+<style>
+:root{color-scheme:dark;--bg:#17191d;--panel:#1c1f24;--surface:#22262c;--line:#30353d;--text:#e6e9ed;--muted:#929aa5;--accent:#9be15d;--accent-soft:rgba(155,225,93,.1)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 30px;gap:12px;background:#191c20}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#b4ef78,#5c9e35);display:grid;place-items:center;color:#10150c;font-weight:900;font-size:13px}.brand{font-weight:650;letter-spacing:-.02em}.version{margin-left:8px;border:1px solid var(--line);padding:3px 8px;border-radius:6px;color:var(--muted);font-size:11px}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 64px)}
+aside{padding:30px 18px 40px 25px;border-right:1px solid var(--line);background:#191c20}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 25px 8px}.side-head strong{font-size:11px;letter-spacing:.16em;color:#aab1bb;font-weight:750}.side-head span{font-size:10px;color:#69727e;letter-spacing:.08em}
+.group{margin:0 0 24px}.group-title{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#69727e;font-weight:750;padding:0 10px;margin:0 0 8px}
+.links{display:grid;gap:3px}.nav-link{position:relative;display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:7px;color:#aeb5bf;text-decoration:none;transition:background .16s,color .16s;font-size:13px;font-weight:520}
+.nav-link:hover{background:#22262b;color:#f0f2f4}.nav-link.active{color:#f2f5f0;background:var(--accent-soft);font-weight:650}.nav-link.active:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--accent)}
+.nav-link .num{width:19px;color:#68717d;font-size:10px;font-variant-numeric:tabular-nums}.nav-link.active .num{color:var(--accent)}
+main{padding:58px clamp(28px,7vw,100px);max-width:1050px}.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.045em;line-height:1.12;margin:13px 0 14px}p{color:var(--muted);max-width:620px}.rule{height:1px;background:var(--line);margin:32px 0}.preview-card{max-width:650px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.preview-card h2{font-size:16px;margin:0 0 10px}.preview-card code{color:var(--accent);background:#12150f;padding:3px 6px;border-radius:4px;font-size:12px}.preview-card ul{padding-left:18px;color:var(--muted);font-size:13px}
+.note{font-size:12px;color:#727c88;margin-top:30px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:20px 16px}.side-head{margin-bottom:16px}.groups-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.group{margin:0}main{padding:36px 22px}.topbar{padding:0 18px}}
+@media(max-width:430px){.groups-wrap{grid-template-columns:1fr 1fr}.nav-link{padding:8px 7px;gap:7px;font-size:12px}.nav-link .num{width:15px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="logo">CF</div><span class="brand">Carpet Fake Players</span><span class="version">WIKI PREVIEW</span></header>
+<div class="shell">
+<aside aria-label="Documentation navigation">
+ <div class="side-head"><strong>DOCUMENTATION</strong><span>2.1.0</span></div>
+ <div class="groups-wrap">
+  <section class="group"><h2 class="group-title">Start here</h2><nav class="links">
+   <a class="nav-link active" href="#overview"><span class="num">01</span>Overview</a>
+   <a class="nav-link" href="#installation"><span class="num">02</span>Installation</a>
+   <a class="nav-link" href="#first-steps"><span class="num">03</span>First steps</a>
+  </nav></section>
+  <section class="group"><h2 class="group-title">Documentation</h2><nav class="links">
+   <a class="nav-link" href="#commands"><span class="num">04</span>Command reference</a>
+   <a class="nav-link" href="#permissions"><span class="num">05</span>Permissions</a>
+   <a class="nav-link" href="#configuration"><span class="num">06</span>Configuration</a>
+   <a class="nav-link" href="#compatibility"><span class="num">07</span>Compatibility</a>
+  </nav></section>
+  <section class="group"><h2 class="group-title">Development &amp; support</h2><nav class="links">
+   <a class="nav-link" href="#build"><span class="num">08</span>Build from source</a>
+   <a class="nav-link" href="#troubleshooting"><span class="num">09</span>Troubleshooting</a>
+   <a class="nav-link" href="#releases"><span class="num">10</span>Release verification</a>
+  </nav></section>
+ </div>
+</aside>
+<main id="overview">
+ <div class="eyebrow">Carpet Fake Players · Wiki</div>
+ <h1>Documentation, without the clutter.</h1>
+ <p>A quieter navigation system with clear section hierarchy, restrained numbering and a single accent for the current page.</p>
+ <div class="rule"></div>
+ <section class="preview-card"><h2>Overview</h2><p>Use the sidebar to move between setup, commands, configuration and development guides.</p><p><code>/bot help</code> lists the available bot commands in-game.</p><ul><li>Section labels are smaller and muted.</li><li>Navigation links are plain text rather than outlined cards.</li><li>The active page uses a subtle tint and a thin green marker.</li></ul></section>
+ <p class="note">Standalone visual preview · No live website styles or pages are modified by this file.</p>
+</main>
+</div>
+<script>
+document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(item=>item.classList.remove('active'));link.classList.add('active');}));
+</script>
+</body></html>
