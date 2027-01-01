@@ -941,3 +941,7 @@ html[data-theme="light"] .VPSpotlightToggle[aria-pressed="true"],html[data-theme
 .bot-preview.skin-render-fallback::after{content:"";display:block;width:76px;height:76px;flex:0 0 76px;background:url("/carpetfakeplayer/assets/zynayush-head.png") center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 8px 18px rgba(0,0,0,.24));}
 .cfp-skin-render.skin-render-fallback::before,
 .bot-preview.skin-render-fallback::before{content:"3D preview unavailable";order:2;color:var(--vp-c-text-2);font-size:11px;font-weight:600;letter-spacing:.04em;text-align:center;}
+
+/* Site-wide scrollbar suppression; scrolling remains available. */
+html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
