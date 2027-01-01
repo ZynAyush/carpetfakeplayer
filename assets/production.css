@@ -121,3 +121,13 @@ body::-webkit-scrollbar,
 .topbar .mobile-sidebar-toggle,.topbar .mobile-menu{display:none}
 @media(max-width:1100px){.topbar-inner{gap:14px;padding-inline:18px}.topbar .main-nav{gap:12px}.topbar .search-text,.topbar .shortcut{display:none}}
 @media(max-width:760px){.topbar-inner{flex-wrap:wrap;min-height:58px;padding:9px 14px;gap:10px}.topbar .mobile-sidebar-toggle{display:grid}.topbar .main-nav{display:none}.topbar .header-actions{margin-left:auto}.topbar .header-actions .VPSnowToggle,.topbar .header-actions .VPSpotlightToggle,.topbar .header-actions>.button{display:none}.topbar .mobile-menu{display:none;flex-direction:column;width:100%;padding:8px 14px 14px;border-top:1px solid var(--vp-c-divider);background:var(--vp-c-bg)}.topbar .mobile-menu.open{display:flex}}
+
+
+/* Brand marks for the external project resource links. */
+.VPSidebar .project-group .resource-icon{display:inline-flex;align-items:center;justify-content:center;width:29px;flex:0 0 29px;color:var(--vp-c-text-2);opacity:.9}
+.VPSidebar .project-group .resource-icon::before{content:none!important;display:none!important}
+.VPSidebar .project-group .resource-logo{display:block;width:17px;height:17px;flex:0 0 17px}
+.VPSidebar .project-group .modrinth-logo{color:#1bd96a}
+.VPSidebar .project-group .github-logo{color:var(--vp-c-text-1)}
+.VPSidebar .project-group .issue-logo{color:var(--vp-c-text-2)}
+.VPSidebar .project-group .link:hover .resource-icon{opacity:1}
