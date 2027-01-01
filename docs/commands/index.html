@@ -146,49 +146,36 @@
     <div class="meta"><span>Paper / Purpur</span><span>Java 25</span><span>Build-specific notes</span></div>
     
     <section class="VPDocSection" id="commands"><h2>Command reference</h2>
-<p>The following command reference reflects the published Minecraft 26.4 / 26.4.1 build. Command availability and syntax can differ between Minecraft targets; use the source notes for the exact build installed on your server.</p>
+<p>This reference matches Carpet Fake Players 2.1.0 (Beta) for Minecraft 26.4 and 26.4.1. Run <code>/bot help</code> in-game for the command list.</p>
 <h3>Bot management</h3>
 <pre><code>/bot help
-/bot spawn [name]
-/bot kill [name]
-/bot kill all
+/bot spawn [name] [at &lt;x&gt; &lt;y&gt; &lt;z&gt;] [in &lt;world&gt;] [facing &lt;yaw&gt; &lt;pitch&gt;] [persistent]
+/bot kill [name|all]
 /bot kill_other &lt;name&gt;
 /bot rejoin [name]
 /bot info [name]
 /bot hotbar [name] &lt;0-8&gt;
 /bot offhand [name] &lt;0-35|clear&gt;
 /bot drop [name]
-/bot dropstack [name]
+/bot dropstack [name] [item]
 /bot dropinv [name]
 /bot sneak [name] [on|off]
 /bot skin [name] &lt;minecraft-username&gt;
 /bot reload</code></pre>
-<h3>Combat</h3>
-<pre><code>/bot attack [name]
-/bot attack [name] single
-/bot attack [name] continuously
-/bot attack [name] interval &lt;ticks&gt;
-/bot attack [name] stop</code></pre>
+<p>When you own exactly one normal bot, the <code>[name]</code> argument can be omitted on supported bot-control commands. Specify a name when you own multiple bots. Skin lookup accepts a public Minecraft username; that account does not need to be online on your server.</p>
+<h3>Attack</h3>
+<pre><code>/bot attack [name] [single|continuously|interval &lt;ticks&gt;|stop]</code></pre>
 <h3>Item use</h3>
-<pre><code>/bot use [name]
-/bot use [name] single
-/bot use [name] continuously
-/bot use [name] interval &lt;ticks&gt;
-/bot use [name] stop</code></pre>
+<pre><code>/bot use [name] [single|continuously|interval &lt;ticks&gt;|stop]</code></pre>
+<h3>Mining — administrator-only</h3>
+<pre><code>/bot mine [name] [single|continuously|interval &lt;ticks&gt;|stop]</code></pre>
 <h3>Original bots</h3>
 <pre><code>/bot original spawn &lt;name&gt;
 /bot original grant &lt;player&gt;
 /bot original revoke &lt;player&gt;</code></pre>
-<p><strong>Action modes:</strong> single-action mode is the default. Continuous and interval-based actions run through the server tick loop. Use <code>stop</code> to end a repeating action.</p>
-<h3>Mining — 26.4 build</h3>
-<p>Mining is an administrator-only action in the 26.4 source build. Verify availability against the exact target before relying on it.</p>
-<pre><code>/bot mine [name]
-/bot mine [name] single
-/bot mine [name] continuously
-/bot mine [name] interval &lt;ticks&gt;
-/bot mine [name] stop</code></pre>
-<h3>Version notes</h3>
-<p>Command sets are version-specific. Do not assume that a command documented for 26.4 is available in every earlier target. Check the matching source README and plugin metadata.</p></section>
+<p><strong>Permissions:</strong> <code>/bot kill all</code>, <code>/bot kill_other</code>, <code>/bot mine</code>, and <code>/bot reload</code> are administrator-only. Original-bot commands require the corresponding original-bot permission. Bot ownership checks still apply to ordinary controls.</p>
+<p><strong>Action modes:</strong> single-action mode is the default. Continuous and interval-based actions repeat until stopped. Use <code>stop</code> to end a repeating action.</p>
+</section>
     
     
     <nav class="VPDocNav"><a href="/carpetfakeplayer/docs/getting-started/"><small>Previous</small>← Getting Started</a><a href="/carpetfakeplayer/docs/permissions/"><small>Next</small>Permissions →</a></nav>
