@@ -135,3 +135,12 @@ body::-webkit-scrollbar,
 /* Use the authentic Modrinth mark supplied for the project resource link. */
 .VPSidebar .project-group .modrinth-logo{background:url("/carpetfakeplayer/assets/modrinth-mark.png?v=2") center/contain no-repeat!important;color:transparent!important}
 .VPSidebar .project-group .modrinth-logo path{fill:transparent!important}
+
+
+/* Make the resource brands read as logos, not tiny decorative glyphs. */
+.VPSidebar .project-group .side-icon.resource-icon{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:transparent}
+.VPSidebar .project-group .resource-icon .resource-logo{width:22px;height:22px;flex:0 0 22px}
+.VPSidebar .project-group .resource-icon .modrinth-logo{background-size:20px 20px}
+.VPSidebar .project-group .resource-icon .github-logo{width:23px;height:23px;flex-basis:23px}
+.VPSidebar .project-group .resource-icon .issue-logo{width:21px;height:21px;flex-basis:21px}
+.VPSidebar .project-group .link:hover .resource-icon{background:var(--vp-c-bg-alt);border-color:var(--vp-c-divider)}
