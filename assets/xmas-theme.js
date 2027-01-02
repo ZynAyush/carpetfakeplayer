@@ -183,7 +183,7 @@
           if (!sf.item || f.x <= sf.l || f.x >= sf.r) continue;
           var tp = sf.top - sf.item.hAt(f.x - sf.l);
           if (py < tp && f.y >= tp) {
-            addAt(sf.item, f.x - sf.l, 30 + f.z * 40);
+            addAt(sf.item, f.x - sf.l, 3 + f.z * 5);
             Object.assign(f, makeFlake(w, 10));
             f.y = -10;
             break;
@@ -204,16 +204,6 @@
       }
       if (f.x > w + 20) f.x = -20;
       else if (f.x < -20) f.x = w + 20;
-
-      var insideBox = false;
-      for (var bj = 0; bj < boxes.length; bj++) {
-        var rect = boxes[bj];
-        if (f.x >= rect.left && f.x <= rect.right && f.y >= rect.top && f.y <= rect.bottom) {
-          insideBox = true;
-          break;
-        }
-      }
-      if (!insideBox) continue;
 
       ctx.globalAlpha = f.opacity;
       if (f.glyph) {
@@ -418,7 +408,7 @@
   function impact(p, sf, tp, now) {
     if (p.kind === "chunk") {
       var speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
-      if (sf.item) addAt(sf.item, p.x - sf.l, p.vol * 0.4); // part of it sticks
+      if (sf.item) addAt(sf.item, p.x - sf.l, p.vol * 0.08); // part of it sticks
       else if (sf.pile) addPile(p.x, p.vol * 0.4);
       splat(p, tp, speed, sf.item || sf.pile ? p.vol * 0.6 : p.vol);
       return true;
@@ -434,7 +424,7 @@
     p.settled = true;
     p.settledAt = now;
     p.vx = p.vy = 0;
-    if (sf.item) addAt(sf.item, p.x - sf.l, p.vol);
+    if (sf.item) addAt(sf.item, p.x - sf.l, p.vol * 0.12);
     else if (sf.pile) addPile(p.x, p.vol);
     return false;
   }
