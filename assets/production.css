@@ -133,5 +133,5 @@ body::-webkit-scrollbar,
 .VPSidebar .project-group .link:hover .resource-icon{opacity:1}
 
 /* Use the authentic Modrinth mark supplied for the project resource link. */
-.VPSidebar .project-group .modrinth-logo{background:url("/carpetfakeplayer/assets/modrinth-mark.png") center/contain no-repeat!important;color:transparent!important}
+.VPSidebar .project-group .modrinth-logo{background:url("/carpetfakeplayer/assets/modrinth-mark.png?v=2") center/contain no-repeat!important;color:transparent!important}
 .VPSidebar .project-group .modrinth-logo path{fill:transparent!important}
