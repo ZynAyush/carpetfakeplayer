@@ -267,3 +267,26 @@ body::-webkit-scrollbar,
     margin-inline: auto !important;
   }
 }
+
+
+/* Final precision alignment: the footer inner width and left edge mirror .VPDoc .container. */
+@media (min-width: 1400px) {
+  body .VPFooter.docs-footer .container,
+  body .VPFooter.docs-footer .footer-meta {
+    box-sizing: border-box !important;
+    width: 1089px !important;
+    max-width: 1089px !important;
+    margin-left: calc(var(--vp-sidebar-width, 265px) + (100vw - var(--vp-sidebar-width, 265px) - 1089px) / 2 - 32px) !important;
+    margin-right: 0 !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 1399px) {
+  body .VPFooter.docs-footer .container,
+  body .VPFooter.docs-footer .footer-meta {
+    box-sizing: border-box !important;
+    width: calc(100vw - var(--vp-sidebar-width, 265px) - 64px) !important;
+    max-width: none !important;
+    margin-left: calc(var(--vp-sidebar-width, 265px) - 32px) !important;
+    margin-right: 32px !important;
+  }
+}
