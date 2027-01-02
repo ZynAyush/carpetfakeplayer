@@ -225,3 +225,20 @@ body::-webkit-scrollbar,
  .VPFooter.docs-footer .footer-links{justify-content:flex-start;gap:14px 22px}
  .VPFooter.docs-footer .footer-meta{align-items:flex-start;flex-direction:column;gap:8px}
 }
+
+
+/* Align documentation footer with the article content gutter, not the centered page shell. */
+@media(min-width:769px){
+ .VPFooter.docs-footer .container,
+ .VPFooter.docs-footer .footer-meta{
+  box-sizing:border-box!important;
+  width:calc(100% - 360px - 150px)!important;
+  max-width:none!important;
+  margin-left:calc(360px + 75px)!important;
+  margin-right:75px!important;
+ }
+ .VPFooter.docs-footer .container{
+  padding-left:0!important;
+  padding-right:0!important;
+ }
+}
