@@ -945,3 +945,21 @@ html[data-theme="light"] .VPSpotlightToggle[aria-pressed="true"],html[data-theme
 /* Site-wide scrollbar suppression; scrolling remains available. */
 html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+
+
+/* Refined project footer: compact brand lockup, balanced navigation and quiet metadata. */
+.VPFooter{position:relative;margin-top:72px;padding:0 32px 22px;border-top:1px solid var(--vp-c-divider);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 72%);color:var(--vp-c-text-3)}
+.VPFooter::before{content:"";display:block;width:44px;height:2px;margin:-1px 0 0 max(0px,calc((100% - 1152px)/2));background:var(--vp-c-brand-1);opacity:.75}
+.VPFooter .container{width:min(1152px,100%);min-height:92px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.VPFooter .footer-brand{display:flex;align-items:center;gap:12px;min-width:0;color:var(--vp-c-text-1);text-decoration:none}
+.VPFooter .footer-brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid var(--vp-c-divider);border-radius:11px;background:var(--vp-c-bg-alt);color:var(--vp-c-text-1);font:750 10px var(--vp-mono);letter-spacing:-.06em;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.VPFooter .footer-brand-copy{display:flex;flex-direction:column;gap:4px;line-height:1.2}
+.VPFooter .footer-brand-copy strong{font-size:12px;font-weight:700;letter-spacing:-.015em}
+.VPFooter .footer-brand-copy small{color:var(--vp-c-text-3);font-size:10px;letter-spacing:.015em}
+.VPFooter .footer-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.VPFooter .footer-links a{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid transparent;border-radius:7px;color:var(--vp-c-text-2);font-size:11px;font-weight:550;text-decoration:none;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.VPFooter .footer-links a span{color:var(--vp-c-text-3);font-size:10px;transition:transform .16s ease,color .16s ease}
+.VPFooter .footer-links a:hover{border-color:var(--vp-c-divider);background:var(--vp-c-bg-alt);color:var(--vp-c-text-1)}
+.VPFooter .footer-links a:hover span{color:var(--vp-c-brand-1);transform:translate(1px,-1px)}
+.VPFooter .footer-meta{width:min(1152px,100%);margin:0 auto;padding-top:13px;border-top:1px solid var(--vp-c-divider);display:flex;justify-content:space-between;gap:16px;color:var(--vp-c-text-3);font:9px var(--vp-mono);letter-spacing:.035em}
+@media(max-width:680px){.VPFooter{margin-top:48px;padding:0 18px 18px}.VPFooter::before{margin-left:0}.VPFooter .container{min-height:0;align-items:flex-start;flex-direction:column;gap:17px;padding:22px 0}.VPFooter .footer-links{justify-content:flex-start;gap:3px}.VPFooter .footer-links a{padding:8px 9px}.VPFooter .footer-meta{flex-direction:column;gap:7px}}
