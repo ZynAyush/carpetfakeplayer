@@ -24,7 +24,6 @@
   var state = loadState();
   var canvas, ctx, flakes = [], rafId = null;
   var garlandEl = null;
-  var buttonSnowTimer = null;
   var particles = [];
   var particleRafId = null;
   var lastParticleTime = 0;
@@ -1037,22 +1036,13 @@
   }
 
   function startButtonSnow() {
+    // Frost is added only by real falling-flake collisions in tickParticles()
+    // and the snowfall canvas. Never manufacture snow on a timer.
     startCaps();
     registerButtons();
-    if (buttonSnowTimer) return;
-    // slow baseline snowfall onto every button; flakes that land add more
-    buttonSnowTimer = setInterval(function () {
-      capItems.forEach(function (it) {
-        if (!document.body.contains(it.btn)) return;
-        var v = capacity(it) * 0.0037;
-        for (var i = 0; i < 3; i++) addAt(it, pickX(it), v);
-      });
-    }, 400);
   }
 
   function stopButtonSnow() {
-    if (buttonSnowTimer) clearInterval(buttonSnowTimer);
-    buttonSnowTimer = null;
     stopCaps();
   }
 

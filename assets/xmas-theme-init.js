@@ -19,15 +19,12 @@
     options.ornamentLength = "medium";
     window.XmasTheme.init(options);
 
-    const snowBoxes = [
-      ".VPButton", ".VPFeature", ".VPCard",
-      ".VPDoc .custom-block", ".VPDoc table",
-      ".VPDoc .vp-doc blockquote",
-      '.VPDoc .vp-doc div[class*="language-"]',
-      ".doc-guide-grid > a", ".doc-banner",
-      ".release-row", ".sidebar-note"
+    const snowButtons = [
+      ".VPButton",
+      ".VPSnowToggle",
+      ".VPSpotlightToggle"
     ].join(", ");
-    document.querySelectorAll(snowBoxes).forEach((el) => el.classList.add("xmas-snow-btn", "xmas-solid"));
+    document.querySelectorAll(snowButtons).forEach((el) => el.classList.add("xmas-snow-btn", "xmas-solid"));
 
     const setSnow = (value) => {
       enabled = value;
