@@ -227,32 +227,17 @@ body::-webkit-scrollbar,
 }
 
 
-/* Align documentation footer with the article content gutter, not the centered page shell. */
-@media(min-width:769px){
- .VPFooter.docs-footer .container,
- .VPFooter.docs-footer .footer-meta{
-  box-sizing:border-box!important;
-  width:calc(100% - 360px - 150px)!important;
-  max-width:none!important;
-  margin-left:calc(360px + 75px)!important;
-  margin-right:75px!important;
- }
- .VPFooter.docs-footer .container{
-  padding-left:0!important;
-  padding-right:0!important;
- }
-}
 
 
-/* Final footer alignment: match the article gutter after the fixed docs sidebar. */
+/* Footer alignment: center the footer content inside the area to the right of the docs sidebar. */
 @media (min-width: 769px) {
   body .VPFooter.docs-footer .container,
   body .VPFooter.docs-footer .footer-meta {
     box-sizing: border-box !important;
-    width: calc(100% - var(--vp-sidebar-width, 272px) - 56px) !important;
-    max-width: none !important;
-    margin-left: calc(var(--vp-sidebar-width, 272px) + 28px) !important;
-    margin-right: 28px !important;
+    width: min(1089px, calc(100vw - var(--vp-sidebar-width, 265px) - 64px)) !important;
+    max-width: 1089px !important;
+    margin-left: calc(var(--vp-sidebar-width, 265px) + max(32px, (100vw - var(--vp-sidebar-width, 265px) - 1089px) / 2)) !important;
+    margin-right: 32px !important;
   }
   body .VPFooter.docs-footer .container {
     padding-left: 0 !important;
@@ -262,31 +247,9 @@ body::-webkit-scrollbar,
 @media (max-width: 768px) {
   body .VPFooter.docs-footer .container,
   body .VPFooter.docs-footer .footer-meta {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-inline: auto !important;
-  }
-}
-
-
-/* Final precision alignment: the footer inner width and left edge mirror .VPDoc .container. */
-@media (min-width: 1400px) {
-  body .VPFooter.docs-footer .container,
-  body .VPFooter.docs-footer .footer-meta {
-    box-sizing: border-box !important;
-    width: 1089px !important;
-    max-width: 1089px !important;
-    margin-left: calc(var(--vp-sidebar-width, 265px) + (100vw - var(--vp-sidebar-width, 265px) - 1089px) / 2 - 32px) !important;
-    margin-right: 0 !important;
-  }
-}
-@media (min-width: 769px) and (max-width: 1399px) {
-  body .VPFooter.docs-footer .container,
-  body .VPFooter.docs-footer .footer-meta {
-    box-sizing: border-box !important;
-    width: calc(100vw - var(--vp-sidebar-width, 265px) - 64px) !important;
+    width: calc(100% - 36px) !important;
     max-width: none !important;
-    margin-left: calc(var(--vp-sidebar-width, 265px) - 32px) !important;
-    margin-right: 32px !important;
+    margin-left: 18px !important;
+    margin-right: 18px !important;
   }
 }
