@@ -139,3 +139,24 @@ body::-webkit-scrollbar,
 .VPSidebar .project-group .resource-icon .github-logo{width:23px;height:23px;flex-basis:23px}
 .VPSidebar .project-group .resource-icon .issue-logo{width:21px;height:21px;flex-basis:21px}
 .VPSidebar .project-group .link:hover .resource-icon{background:var(--vp-c-bg-alt);border-color:var(--vp-c-divider)}
+
+
+/* Fix documentation resource icon rendering and reserve space for the fixed sidebar footer. */
+.VPSidebar .project-group .resource-icon{display:flex!important;align-items:center;justify-content:center;overflow:visible}
+.VPSidebar .project-group img.resource-logo.modrinth-logo{display:block!important;visibility:visible!important;opacity:1!important;width:24px!important;height:24px!important;min-width:24px;min-height:24px;object-fit:contain;flex:0 0 24px;background:none!important}
+.VPSidebar .project-group .resource-icon::before{content:none!important}
+@media(min-width:769px){
+ .VPFooter.docs-footer .container,
+ .VPFooter.docs-footer .footer-meta{
+   box-sizing:border-box;
+   width:calc(100% - 360px - 64px)!important;
+   max-width:1152px;
+   margin-left:calc(360px + 32px)!important;
+   margin-right:32px!important;
+ }
+ .VPFooter.docs-footer .container{padding-left:0;padding-right:0}
+}
+@media(max-width:768px){
+ .VPFooter.docs-footer .container,
+ .VPFooter.docs-footer .footer-meta{width:100%!important;margin-left:auto!important;margin-right:auto!important}
+}
