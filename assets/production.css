@@ -242,3 +242,28 @@ body::-webkit-scrollbar,
   padding-right:0!important;
  }
 }
+
+
+/* Final footer alignment: match the article gutter after the fixed docs sidebar. */
+@media (min-width: 769px) {
+  body .VPFooter.docs-footer .container,
+  body .VPFooter.docs-footer .footer-meta {
+    box-sizing: border-box !important;
+    width: calc(100% - var(--vp-sidebar-width, 272px) - 56px) !important;
+    max-width: none !important;
+    margin-left: calc(var(--vp-sidebar-width, 272px) + 28px) !important;
+    margin-right: 28px !important;
+  }
+  body .VPFooter.docs-footer .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+@media (max-width: 768px) {
+  body .VPFooter.docs-footer .container,
+  body .VPFooter.docs-footer .footer-meta {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+}
