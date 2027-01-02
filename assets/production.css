@@ -132,11 +132,6 @@ body::-webkit-scrollbar,
 .VPSidebar .project-group .issue-logo{color:var(--vp-c-text-2)}
 .VPSidebar .project-group .link:hover .resource-icon{opacity:1}
 
-/* Use the authentic Modrinth mark supplied for the project resource link. */
-.VPSidebar .project-group .modrinth-logo{background:url("https://raw.githubusercontent.com/modrinth/art/main/Branding/Favicon/favicon.svg") center/contain no-repeat!important;color:transparent!important}
-.VPSidebar .project-group .modrinth-logo path{fill:transparent!important}
-
-
 /* Make the resource brands read as logos, not tiny decorative glyphs. */
 .VPSidebar .project-group .side-icon.resource-icon{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:transparent}
 .VPSidebar .project-group .resource-icon .resource-logo{width:22px;height:22px;flex:0 0 22px}
